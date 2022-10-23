@@ -1,1 +1,129 @@
-sdfhgdsfghsgs
+#### Table of Contents
+[Adding/Removing Categories](#How_to_Add_Categories)
+
+[Head2Head.yaml Format](#Head2Head_dot_yaml_Format)
+- [Configuration](###Configuration_Options)  
+- [Icons](####Icons_Provided_by_Head_2_Head)  
+- [Objective Types](####Available_Objective_Types)  
+- [Vanilla SID Reference](####Vanilla_SID_Reference)
+
+[Troubleshooting](#Troubleshooting)
+
+# How to Add Categories
+
+Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any mod (beside the mod's `verest.yaml`). No further configuration is necessary for Head 2 Head to load the yaml.
+
+### I made a map or map pack and the default set of categories Head 2 Head shows isn't right
+
+Not a problem. Make a `Head2Head.yaml` file beside your `verest.yaml` and hide default categories that need to be hidden and/or add custom categories that your map should have.
+
+### I'm a Head 2 Head enjoyer and want to make funny categories for vanilla or modded maps
+
+Or maybe I want to hide default categories that I know I'm never going to select.
+
+Not a problem. Make a folder/directory in `Celeste/Mods/` and make a `Head2Head.yaml` in there. It will still get loaded even without being part of a larger mod! Your category will be loaded in and selectable in game. Other players do not need to have the yaml to play the custom matches you create.
+
+# Head2Head dot yaml Format
+
+Example `Head2Head.yaml` that removes the ARB + Heart category and adds a Bny% category to Old Site:
+```yaml
+IndividualLevels:
+- Map: Celeste/2-OldSite
+  Side: A
+  RemoveCategories:
+    - ARBHeart
+  AddCategories:
+    - ID: corkr900/Vanilla/OldSite/Bny
+      Name: Bny%
+      Icon: Head2Head/Categories/Custom
+      Phases:
+        - Map: Celeste/2-OldSite
+          Side: A
+          Objectives:
+          - Type: CassetteCollect
+        - Map: Celeste/2-OldSite
+          Side: B
+          Objectives:
+          - Type: ChapterComplete
+```
+
+### Configuration Options
+
+* The top-level element is `IndividualLevels`. At some point in the future Head 2 Head may support full-game runs and at that time this will be expanded to incorporate those but for now, it's just this.
+* `Map` properties must match the map's SID. Vanilla SIDs are shown below and mod map SIDs are equal to the map's path from the `Maps/` folder, not including `Maps/` itself or `.bin`. For B and C sides, use the same SID as the A side.
+* `Side` properties should be set to either `A`, `B`, or `C`. If not defined, `A` is the default used.
+* `Map` and `Side` properties in the `IndividualLevels` list define where the category appears in the selector UI, not necessarily where the run actually occurs.
+* Category ID is a string used internally to uniquely identify the category. Recommended format: `username/campaignName/mapName/categoryName`  
+* `Icon` is the path to the icon image starting from (and not including) `Graphics/Atlases/Gui/`. It is shown in the category selector. You can add your own icons or use one of the icons Head 2 Head uses for the standard categories.
+* Any objective can define a `Description` that will control how it appears in the Helpdesk's "What is this category?" UI. Descriptions should be kept to just a few words as they will not line wrap.
+* There are other properties available to use on the objective definition, depending on what objective is used.
+
+#### Categories that can be removed (case sensitive):  
+`Clear`  
+`HeartCassette`  
+`ARB`  
+`ARBHeart`  
+`CassetteGrab`  
+`FullClear`  
+`MoonBerry`  
+`FullClearMoonBerry`  
+`OneFifthBerries`  
+`OneThirdBerries`  
+`TimeLimit`  
+
+#### Icons Provided by Head 2 Head
+  
+`Head2Head/Categories/ARB`  
+`Head2Head/Categories/ARBHeart`  
+`Head2Head/Categories/CassetteGrab`  
+`Head2Head/Categories/Clear`  
+`Head2Head/Categories/Custom`  
+`Head2Head/Categories/FullClear`  
+`Head2Head/Categories/FullClearMoonBerry`  
+`Head2Head/Categories/HeartCassette`  
+`Head2Head/Categories/MoonBerry`  
+`Head2Head/Categories/OneFifthBerries`  
+`Head2Head/Categories/OneThirdBerries`  
+`Head2Head/Categories/TimeLimit`  
+
+#### Available Objective Types
+
+`ChapterComplete`
+
+`HeartCollect`
+
+`CassetteCollect`
+
+`Strawberries`
+* Requires `Count`
+
+`MoonBerry`
+* Can use `Count` (default 1 if not provided)
+
+`TimeLimit`
+* Requires `TimeLimit` in minutes:seconds (e.g. `TimeLimit: 10:00`)
+
+`CustomCollectable`
+* Can use `Count` (default 1 if not provided)
+* Requires `ID` - the ID of the custom collectable. It will probably match the entity name shown in the title of the properties window in Ahorn / Loenn, but reach out to the developer of the collectable entity if that doesn't work.
+
+`CustomObjective`
+* Requires `ID` - the ID of the custom objective. IDs are hardcoded by the developer of the mod that triggers its completion so reach out to them for information.
+
+#### Vanilla SID Reference
+
+`Celeste/0-Intro`  
+`Celeste/1-ForsakenCity`  
+`Celeste/2-OldSite`  
+`Celeste/3-CelestialResort`  
+`Celeste/4-GoldenRidge`  
+`Celeste/5-MirrorTemple`  
+`Celeste/6-Reflection`  
+`Celeste/7-Summit`  
+`Celeste/8-Epilogue`  
+`Celeste/9-Core`  
+`Celeste/LostLevels` (Farewell)
+
+# Troubleshooting
+
+If your custom categories aren't appearing, check your log.txt file for any messages from Head2Head. If there aren't any, ask corkr900#1038 on Discord for support.
