@@ -14,7 +14,7 @@ For any issues/questions, reach out to corkr900#1038 on Discord.
 
 The Head 2 Head API uses [ModInterop](https://github.com/EverestAPI/Resources/wiki/Cross-Mod-Functionality#modinterop).
 
-### Add a Conditional Dependency to Your Mod
+### Add an Optional Dependency to Your Mod
 
 In your Everest.yaml:
 ```yaml
@@ -23,7 +23,7 @@ In your Everest.yaml:
       Version: 1.0.8
 ```
 
-### Make a ModInterop class
+### Make a ModInterop Class
 
 ```cs
 [ModImportName("Head2Head.API")]
