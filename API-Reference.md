@@ -30,8 +30,8 @@ In your Everest.yaml:
 public static class Head2HeadAPI {
     public Func<bool> HasMatch;
     public Func<bool, bool> CurrentlyInMatch;
-    public Action<string, Func<BinaryPacker.Element, bool>> RegisterHeartType;
-    public Action<string> RegisterConditionalHeartType;
+    public Action<string> RegisterHeartType;
+    public Action<string, Func<BinaryPacker.Element, bool>> RegisterConditionalHeartType;
     public Action<string> RegisterCassetteType;
     public Action<string, Func<BinaryPacker.Element, bool>> RegisterConditionalCassette;
     public Action<string, AreaKey, EntityID> CustomCollectableCollected;
