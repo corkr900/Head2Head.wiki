@@ -15,7 +15,7 @@ Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any
 
 ### I made a map or map pack and the default set of categories Head 2 Head shows isn't right
 
-Not a problem. Make a `Head2Head.yaml` file beside your `verest.yaml` and hide default categories that need to be hidden and/or add custom categories that your map should have.
+Not a problem. Make a `Head2Head.yaml` file beside your `everest.yaml` and hide default categories that need to be hidden and/or add custom categories that your map should have.
 
 ### I'm a Head 2 Head enjoyer and want to make funny categories for vanilla or modded maps
 
