@@ -11,7 +11,7 @@
 
 # How to Add Categories
 
-Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any mod (beside the mod's `verest.yaml`). No further configuration is necessary for Head 2 Head to load the yaml.
+Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any mod (beside the mod's `everest.yaml`). No further configuration is necessary for Head 2 Head to load the yaml.
 
 ### I made a map or map pack and the default set of categories Head 2 Head shows isn't right
 
