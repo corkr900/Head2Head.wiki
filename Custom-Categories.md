@@ -102,6 +102,15 @@ IndividualLevels:
 `TimeLimit`
 * Requires `TimeLimit` in minutes:seconds (e.g. `TimeLimit: 10:00`)
 
+`GoldenBerry` (version 1.0.9+)
+* Can use `Count` (default 1 if not provided) but IDK under what circumstances you'd have more than 1 golden berry in a chapter.
+
+`EnterRoom` (version 1.0.9+)
+* Requires `ID` matching the name of the room (visible in debug map)
+
+`Flag` (version 1.0.9+)
+* Requires `ID` matching the flag to listen for (See [Useful Flags](https://github.com/corkr900/Head2Head/wiki/Reference#potentially-useful-flags))
+
 `CustomCollectable`
 * Can use `Count` (default 1 if not provided)
 * Requires `ID` - the ID of the custom collectable. It will probably match the entity name shown in the title of the properties window in Ahorn / Loenn, but reach out to the developer of the collectable entity if that doesn't work.
