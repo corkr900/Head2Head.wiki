@@ -6,4 +6,4 @@ If you're here you probably already know what Head 2 Head is.
 
 [Custom Categories](https://github.com/corkr900/Head2Head/wiki/Custom-Categories)  
 [ModInterop API](https://github.com/corkr900/Head2Head/wiki/API-Reference)  
-[Reference](https://github.com/corkr900/Head2Head/wiki/Reference#vanilla-sids)  
+[Reference](https://github.com/corkr900/Head2Head/wiki/Reference)  
