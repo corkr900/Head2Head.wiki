@@ -110,20 +110,6 @@ IndividualLevels:
 `CustomObjective`
 * Requires `ID` - the ID of the custom objective. IDs are hardcoded by the developer of the mod that triggers its completion so reach out to them for information.
 
-#### Vanilla SID Reference
-
-`Celeste/0-Intro`  
-`Celeste/1-ForsakenCity`  
-`Celeste/2-OldSite`  
-`Celeste/3-CelestialResort`  
-`Celeste/4-GoldenRidge`  
-`Celeste/5-MirrorTemple`  
-`Celeste/6-Reflection`  
-`Celeste/7-Summit`  
-`Celeste/8-Epilogue`  
-`Celeste/9-Core`  
-`Celeste/LostLevels` (Farewell)
-
 # Troubleshooting
 
 If your custom categories aren't appearing, check your log.txt file for any messages from Head2Head. If there aren't any, ask corkr900#1038 on Discord for support.
