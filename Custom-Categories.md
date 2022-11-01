@@ -5,7 +5,6 @@
 - [Configuration](###Configuration_Options)  
 - [Icons](####Icons_Provided_by_Head_2_Head)  
 - [Objective Types](####Available_Objective_Types)  
-- [Vanilla SID Reference](####Vanilla_SID_Reference)
 
 [Troubleshooting](#Troubleshooting)
 
