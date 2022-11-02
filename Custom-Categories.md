@@ -12,9 +12,13 @@
 
 Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any mod (beside the mod's `everest.yaml`). No further configuration is necessary for Head 2 Head to load the yaml.
 
-### I made a map or map pack and the default set of categories Head 2 Head shows isn't right
+### I made a map or map pack and want to build cool race categories for it
+
+Or maybe the default set of categories Head 2 Head shows isn't right for some reason.
 
 Not a problem. Make a `Head2Head.yaml` file beside your `everest.yaml` and hide default categories that need to be hidden and/or add custom categories that your map should have.
+
+If you want to require the player to take a specific route for the run, try using the `EnterRoom` objective type. If you need something more complex, try using the `Flag` objective type and add flag triggers or something else to your map to raise a flag that Head 2 Head can respond to. If that still does not give you enough control, you can trigger the completion of arbitrary objectives using [the Head 2 Head ModInterop API](https://github.com/corkr900/Head2Head/wiki/API-Reference#customobjectivecompletedstring-objectivetypeid-areakey-area).
 
 ### I'm a Head 2 Head enjoyer and want to make funny categories for vanilla or modded maps
 
