@@ -2,9 +2,9 @@
 [Adding/Removing Categories](#How_to_Add_Categories)
 
 [Head2Head.yaml Format](#Head2Head_dot_yaml_Format)
-- [Configuration](###Configuration_Options)  
-- [Icons](####Icons_Provided_by_Head_2_Head)  
-- [Objective Types](####Available_Objective_Types)  
+- [Configuration](#Configuration_Options)  
+- [Icons](#Icons_Provided_by_Head_2_Head)  
+- [Objective Types](#Available_Objective_Types)  
 
 [Troubleshooting](#Troubleshooting)
 
@@ -93,6 +93,10 @@ IndividualLevels:
 
 `CassetteCollect`
 
+`GoldenBerry` (version 1.0.9+)
+
+`WingedGoldenBerry` (version 1.0.9+)
+
 `Strawberries`
 * Requires `Count`
 
@@ -101,9 +105,6 @@ IndividualLevels:
 
 `TimeLimit`
 * Requires `TimeLimit` in minutes:seconds (e.g. `TimeLimit: 10:00`)
-
-`GoldenBerry` (version 1.0.9+)
-* Can use `Count` (default 1 if not provided) but IDK under what circumstances you'd have more than 1 golden berry in a chapter.
 
 `EnterRoom` (version 1.0.9+)
 * Requires `ID` matching the name of the room (visible in debug map)
