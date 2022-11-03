@@ -100,9 +100,9 @@ IndividualLevels:
 
 `CassetteCollect`
 
-`GoldenBerry` (version 1.0.9+)
+`GoldenBerry`
 
-`WingedGoldenBerry` (version 1.0.9+)
+`WingedGoldenBerry`
 
 `Strawberries`
 * Requires `Count`
@@ -113,10 +113,10 @@ IndividualLevels:
 `TimeLimit`
 * Requires `TimeLimit` in minutes:seconds (e.g. `TimeLimit: 10:00`)
 
-`EnterRoom` (version 1.0.9+)
+`EnterRoom`
 * Requires `ID` matching the name of the room (visible in debug map)
 
-`Flag` (version 1.0.9+)
+`Flag`
 * Requires `ID` matching the flag to listen for (See [Useful Flags](https://github.com/corkr900/Head2Head/wiki/Reference#potentially-useful-flags))
 
 `CustomCollectable`
