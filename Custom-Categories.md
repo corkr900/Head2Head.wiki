@@ -88,6 +88,9 @@ IndividualLevels:
 `Head2Head/Categories/OneFifthBerries`  
 `Head2Head/Categories/OneThirdBerries`  
 `Head2Head/Categories/TimeLimit`  
+`Head2Head/Categories/BnyPct`  
+`Head2Head/Categories/Golden`  
+`Head2Head/Categories/WingedGolden`  
 
 #### Available Objective Types
 
