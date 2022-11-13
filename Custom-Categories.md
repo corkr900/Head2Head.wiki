@@ -38,7 +38,7 @@ IndividualLevels:
   AddCategories:
     - ID: corkr900/Vanilla/OldSite/Bny
       Name: Bny%
-      Icon: Head2Head/Categories/Custom
+      Icon: Head2Head/Categories/BnyPct
       Phases:
         - Map: Celeste/2-OldSite
           Side: A
