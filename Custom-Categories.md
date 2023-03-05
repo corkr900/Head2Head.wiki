@@ -69,7 +69,7 @@ IndividualLevels:
 
 * The top-level element for full-game category additions is `Fullgame`
   * `ID` is a unique ID for the category. I recommend using the same naming conventions as the other unique paths in full mods, or including your username for unassociated category additions
-  * `Name` Is the user-facing name of the category. It can be either a dialog key that will be looked up from the language file, or it can just display as-is. I recommend using the former when possible because it allows translating the category name so everyone sees it in their own system language.
+  * `Name` Is the user-facing name of the category. It can be either a dialog key that will be looked up from the language file, or it can just display as-is. I recommend using the former when possible because it allows translating the category name so everyone sees it in their own system language. The dialog keys for category names provided by Head 2 Head are below, you can use those without needing to add anything to your own language file.
   * `Icon` is the path to the icon in the GUI atlas to use for the category. See below for a list of icons provided by Head2Head, or you can add your own.
   * `LevelSet` is the Level Set identifier for the levels that the run is to be done in. This is used to place it correctly in the UI and to make sure you can't cheat the objectives by, for example, collecting berries from a different campaign.
   * `StartingMap` is the SID of the map to launch everyone into when beginning the race.
@@ -117,6 +117,32 @@ IndividualLevels:
 `Head2Head/Categories/Golden`  
 `Head2Head/Categories/WingedGolden`  
 
+#### Translated Category Titles Provided by Head 2 Head
+
+`Head2Head_CategoryName_Clear` - Chapter Clear  
+`Head2Head_CategoryName_HeartCassette` - Heart + Cassette  
+`Head2Head_CategoryName_ARB` - All Red Berries  
+`Head2Head_CategoryName_ARBHeart` - All Red Berries + Heart  
+`Head2Head_CategoryName_CassetteGrab` - Cassette Grab  
+`Head2Head_CategoryName_FullClear` - Full Clear  
+`Head2Head_CategoryName_MoonBerry` - Moon Berry  
+`Head2Head_CategoryName_FullClearMoonBerry` - Full Clear with Moon Berry  
+`Head2Head_CategoryName_OneThirdBerries` - One Third Berries  
+`Head2Head_CategoryName_OneFifthBerries` - One Fifth Berries  
+`Head2Head_CategoryName_TimeLimit` - Time Limited  
+`Head2Head_CategoryName_Custom` - Unnamed Custom Category  
+`Head2Head_CategoryName_AnyPercent` - Any%  
+`Head2Head_CategoryName_AllRedBerries` - All Red Berries  
+`Head2Head_CategoryName_TrueEnding` - True Ending  
+`Head2Head_CategoryName_AllCassettes` - All Cassettes  
+`Head2Head_CategoryName_BnyPercent` - Bny%  
+`Head2Head_CategoryName_AllHearts` - All Hearts  
+`Head2Head_CategoryName_OneHundredPercent` - 100%  
+`Head2Head_CategoryName_AllChapters` - All Chapters  
+`Head2Head_CategoryName_AllASides` - All A Sides  
+`Head2Head_CategoryName_AllBSides` - All B Sides  
+`Head2Head_CategoryName_AllCSides` - All C Sides  
+  
 #### Available Objective Types
 
 `ChapterComplete` - In full-game categories, you **must** define either `Count` to require a specific number of chapter completions, or `ID` which should match the SID of the map you are requiring. If you define `ID` you may optionally also define `Side` in the objective.
