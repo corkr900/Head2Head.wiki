@@ -8,6 +8,8 @@
 
 [Troubleshooting](#Troubleshooting)
 
+**Note from the dev:** since this functionality provides a massive range of customization, not all features have been thoroughly tested and some combinations of features may not have been tested at all. If something seems broken or isn't working the way this wiki says it does, please contact me on Discord (corkr900#1038) so i can know about the issue and hopefully fix it!
+
 # How to Add Categories
 
 Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any mod (beside the mod's `everest.yaml`). No further configuration is necessary for Head 2 Head to load the yaml.
@@ -28,8 +30,21 @@ Not a problem. Make a folder/directory in `Celeste/Mods/` and make a `Head2Head.
 
 # Head2Head dot yaml Format
 
-Example `Head2Head.yaml` that removes the ARB + Heart category and adds a Bny% category to Old Site:
+Example `Head2Head.yaml` that:
+* Adds Any% category for a custom campaign, The Inward Climb
+* Removes the ARB + Heart category from Old Site
+* Adds a Bny% category to Old Site:
 ```yaml
+Fullgame:
+  - ID: TheInwardClimb/AnyPct
+    Name: Head2Head_CategoryName_AnyPercent
+    Icon: Head2Head/Categories/Clear
+    LevelSet: corkr900/TheInwardClimb
+    StartingMap: corkr900/TheInwardClimb/00_Prologue
+    AllowCheatMode: false
+    Objectives:
+      - Type: ChapterComplete
+        ID: corkr900/TheInwardClimb/07_Epilogue
 IndividualLevels:
 - Map: Celeste/2-OldSite
   Side: A
@@ -52,12 +67,22 @@ IndividualLevels:
 
 ### Configuration Options
 
-* The top-level element is `IndividualLevels`. At some point in the future Head 2 Head may support full-game runs and at that time this will be expanded to incorporate those but for now, it's just this.
-* `Map` properties must match the map's SID. Vanilla SIDs are shown below and mod map SIDs are equal to the map's path from the `Maps/` folder, not including `Maps/` itself or `.bin`. For B and C sides, use the same SID as the A side.
-* `Side` properties should be set to either `A`, `B`, or `C`. If not defined, `A` is the default used.
-* `Map` and `Side` properties in the `IndividualLevels` list define where the category appears in the selector UI, not necessarily where the run actually occurs.
-* Category ID is a string used internally to uniquely identify the category. Recommended format: `username/campaignName/mapName/categoryName`  
-* `Icon` is the path to the icon image starting from (and not including) `Graphics/Atlases/Gui/`. It is shown in the category selector. You can add your own icons or use one of the icons Head 2 Head uses for the standard categories.
+* The top-level element for full-game category additions is `Fullgame`
+  * `ID` is a unique ID for the category. I recommend using the same naming conventions as the other unique paths in full mods, or including your username for unassociated category additions
+  * `Name` Is the user-facing name of the category. It can be either a dialog key that will be looked up from the language file, or it can just display as-is. I recommend using the former when possible because it allows translating the category name so everyone sees it in their own system language.
+  * `Icon` is the path to the icon in the GUI atlas to use for the category. See below for a list of icons provided by Head2Head, or you can add your own.
+  * `LevelSet` is the Level Set identifier for the levels that the run is to be done in. This is used to place it correctly in the UI and to make sure you can't cheat the objectives by, for example, collecting berries from a different campaign.
+  * `StartingMap` is the SID of the map to launch everyone into when beginning the race.
+  * `AllowCheatMode` is a simple true / false that controls whether activating cheat mode during the run will result in a DNF.
+  * `Objectives` - A List of objectives that must be completed to stop the timer. See below for objective types.
+
+* The top-level element for IL additions and removals is `IndividualLevels`. It is just a list of levels, each with their own additions/removals.
+  * `Map` properties must match the map's SID. Vanilla SIDs are shown below and mod map SIDs are equal to the map's path from the `Maps/` folder, not including `Maps/` itself or `.bin`. For B and C sides, use the same SID as the A side.
+  * `Side` properties should be set to either `A`, `B`, or `C`. If not defined, `A` is the default used.
+    * `Map` and `Side` properties in the `IndividualLevels` list define where the category appears in the selector UI, not necessarily where the run actually occurs.
+    * `Map` and `Side` properties in the phase elements define where the run actually occurs for ILs
+  * Category ID is a string used internally to uniquely identify the category. Recommended format: `username/campaignName/mapName/categoryName`  
+  * `Icon` is the path to the icon image starting from (and not including) `Graphics/Atlases/Gui/`. It is shown in the category selector. You can add your own icons or use one of the icons Head 2 Head uses for the standard categories.
 * Any objective can define a `Description` that will control how it appears in the Helpdesk's "What is this category?" UI. Descriptions should be kept to just a few words as they will not line wrap.
 * There are other properties available to use on the objective definition, depending on what objective is used.
 
@@ -94,7 +119,7 @@ IndividualLevels:
 
 #### Available Objective Types
 
-`ChapterComplete`
+`ChapterComplete` - In full-game categories, you **must** define either `Count` to require a specific number of chapter completions, or `ID` which should match the SID of the map you are requiring. If you define `ID` you may optionally also define `Side` in the objective.
 
 `HeartCollect`
 
