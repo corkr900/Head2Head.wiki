@@ -116,6 +116,9 @@ IndividualLevels:
 `Head2Head/Categories/BnyPct`  
 `Head2Head/Categories/Golden`  
 `Head2Head/Categories/WingedGolden`  
+`Head2Head/Categories/BlueHeart`  
+`Head2Head/Categories/RedHeart`  
+`Head2Head/Categories/YellowHeart`  
 
 #### Translated Category Titles Provided by Head 2 Head
 
