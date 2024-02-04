@@ -156,7 +156,7 @@ IndividualLevels:
 
 `GoldenBerry`
 
-`WingedGoldenBerry`
+`WingedGoldenStrawberry`
 
 `Strawberries`
 * Requires `Count`
