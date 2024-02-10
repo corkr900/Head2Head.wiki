@@ -73,7 +73,7 @@ IndividualLevels:
 
 * The top-level element for full-game category additions is `Fullgame`
   * `ID` is a unique ID for the category. I recommend using the same naming conventions as the other unique paths in full mods, or including your username for unassociated category additions
-  * `Name` Is the user-facing name of the category. It can be either a dialog key that will be looked up from the language file, or it can just display as-is. I recommend using the former when possible because it allows translating the category name so everyone sees it in their own system language. The dialog keys for category names provided by Head 2 Head are below, you can use those without needing to add anything to your own language file.
+  * `Name` is the user-facing name of the category. It can be either a dialog key that will be looked up from the language file, or it can just display as-is. I recommend using the former when possible because it allows translating the category name so everyone sees it in their own system language. The dialog keys for category names provided by Head 2 Head are below, you can use those without needing to add anything to your own language file.
   * `Icon` is the path to the icon in the GUI atlas to use for the category. See below for a list of icons provided by Head2Head, or you can add your own.
   * `LevelSet` is the Level Set identifier for the levels that the run is to be done in. This is used to place it correctly in the UI and to make sure you can't cheat the objectives by, for example, collecting berries from a different campaign.
   * `StartingMap` is the SID of the map to launch everyone into when beginning the race.
@@ -89,6 +89,19 @@ IndividualLevels:
   * `Icon` is the path to the icon image starting from (and not including) `Graphics/Atlases/Gui/`. It is shown in the category selector. You can add your own icons or use one of the icons Head 2 Head uses for the standard categories.
 * Any objective can define a `Description` that will control how it appears in the Helpdesk's "What is this category?" UI. Descriptions should be kept to just a few words as they will not line wrap.
 * There are other properties available to use on the objective definition, depending on what objective is used.
+
+* The top-level element for rulesets is `Rulesets`
+  * `ID` **REQUIRED** - a unique ID for the ruleset. I recommend using the same naming conventions as the other unique paths in full mods to avoid ID collisions.
+  * `Name` is the user-facing name of the ruleset. It can be either a dialog key that will be looked up from the language file, or it can just display as written. If you plan to distribute the ruleset, I recommend using the former because it allows translating the category name so everyone sees it in their own system language. **Use short (1-3 words) names** because long names force the mod options screen to expand the right column to accommodate it and pushes important stuff off-screen.
+  * `Roles` is a list of roles that can be used with the ruleset. If not set, only the default `None` will be used. Available roles are listed below.
+  * `Chapters` **REQUIRED** - a list of ruleset-defined chapters. For each chapter, these options are available:
+    * `Name` is the user-facing name of the chapter. It can be either a dialog key that will be looked up from the language file, or it can just display as written.
+    * `MapSID` is the SID of the actual map associated with this ruleset chapter. This should be used if there is an actual map, but is not required.
+    * `Icon` is the path for the icon to use. If using `MapSID`, this is not required since Head 2 Head will look up the icon from the map's data.
+    * `Sides` **REQUIRED** - a list of "sides" in the chapter; the equivalent of A/B/C sides in the UI, but are not required to be A/B/C sides. For each side, these options are available:
+      * `Name` is the user-facing name of the side. It can be either a dialog key that will be looked up from the language file, or it can just display as written.
+      * `Icon` is the icon to use on the tab in the UI.
+      * `Categories` **REQUIRED** is the list of categories available in this side. For category formatting, see the section above about formatting `IndividualLevels` categories.
 
 #### Categories that can be removed (case sensitive):  
 `Clear`  
@@ -123,6 +136,13 @@ IndividualLevels:
 `Head2Head/Categories/BlueHeart`  
 `Head2Head/Categories/RedHeart`  
 `Head2Head/Categories/YellowHeart`  
+
+#### Available Roles
+
+`None` - Default behavior  
+`Practice` - Default behavior  
+`Participant` - Cannot make matches, can only join matches created by a `Host` using the same ruleset. Cannot start matches or use helpdesk features that would interfere with everyone in the match.  
+`Host` - Can make matches for `Participant`s to join, but cannot join themself. Can start and end matches they haven't joined. Miscellaneous other features are also available, such as the helpdesk option to send a `Participant` a match pass (a 1-time ticket to create a match of their choosing) or to adjust the time limits that participants have available on a time-limited match.
 
 #### Translated Category Titles Provided by Head 2 Head
 
@@ -176,6 +196,9 @@ IndividualLevels:
 
 `Flag`
 * Requires `ID` matching the flag to listen for (See [Useful Flags](https://github.com/corkr900/Head2Head/wiki/Reference#potentially-useful-flags))
+
+`Keys`
+* Requires `Count`
 
 `CustomCollectable`
 * Can use `Count` (default 1 if not provided)
