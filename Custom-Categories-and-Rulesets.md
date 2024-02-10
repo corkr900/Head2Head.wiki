@@ -1,5 +1,5 @@
 #### Table of Contents
-[Adding/Removing Categories](#How_to_Add_Categories)
+[Custom Rulesets and Adding/Removing Categories](#How_to_Add_Categories)
 
 [Head2Head.yaml Format](#Head2Head_dot_yaml_Format)
 - [Configuration](#Configuration_Options)  
@@ -8,9 +8,9 @@
 
 [Troubleshooting](#Troubleshooting)
 
-**Note from the dev:** since this functionality provides a massive range of customization, not all features have been thoroughly tested and some combinations of features may not have been tested at all. If something seems broken or isn't working the way this wiki says it does, please contact me on Discord (corkr900#1038) so i can know about the issue and hopefully fix it!
+**Note from the dev:** since this functionality provides a massive range of customization, not all features have been thoroughly tested and some combinations of features may not have been tested at all. If something seems broken or isn't working the way this wiki says it does, please contact me on Discord (corkr900) so I can know about the issue and hopefully fix it!
 
-# How to Add Categories
+# How to Add Categories and Rulesets
 
 Head 2 Head looks for a file named `Head2Head.yaml` in the base directory of any mod (beside the mod's `everest.yaml`). No further configuration is necessary for Head 2 Head to load the yaml.
 
@@ -27,6 +27,10 @@ If you want to require the player to take a specific route for the run, try usin
 Or maybe I want to hide default categories that I know I'm never going to select.
 
 Not a problem. Make a folder/directory in `Celeste/Mods/` and make a `Head2Head.yaml` in there. It will still get loaded even without being part of a larger mod! Your category will be loaded in and selectable in game. Other players do not need to have the yaml to play the custom matches you create.
+
+### I'm an event organizer and I want to provide an out-of-the-box ruleset to use for the event
+
+Not a problem. Make a folder/directory in `Celeste/Mods/` and make a `everest.yaml` and `Head2Head.yaml` in there. Technically the everest file is optional, but I recommend distributing the ruleset as a standalone mod this way. There is a special section of the Head2Head.yaml for rulesets, as described below. Rulesets also unlock the `Role` option, so you can keep a tighter handle on the goings-on by preventing participants from creating matches at any time, for example.
 
 # Head2Head dot yaml Format
 
